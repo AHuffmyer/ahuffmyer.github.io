@@ -1,0 +1,83 @@
+---
+title: "Sequim Bay hardening project growth analysis"
+author: "Ariana Huffmyer"
+date: "2026-11-30"
+categories: [sequim-bay, growth]
+description: "Initial analysis of growth data for Seqium Bay outplant (Effort A)"
+image: ""
+---
+
+<img alt="AI Use Level 0" src="https://img.shields.io/badge/AI%20Use-L0%20None-lightgrey">  
+
+# Overview 
+
+Over the last few weeks students in the lab have been analyzing images to measure oyster growth from Sequim Bay outplants. This post shows my initial analysis of those data.  
+
+All data are on [GitHub here](https://github.com/RobertsLab/project-gigas-conditioning/tree/main/data/outplanting/Sequim).   
+
+Scripts to analyse these data are [also on GitHub here](https://github.com/RobertsLab/project-gigas-conditioning/blob/main/code/growth_SequimBay.Rmd).  
+
+Growth and survival were measured on the following time points:  
+
+- 20250528  
+- 20251006  
+- 20260531  
+- 20260923  
+
+There are two treatments:  
+
+1. Control
+2. 25°C daily exposure for one week 
+
+## Growth analysis 
+
+Growth data is available [on GitHub here](https://github.com/RobertsLab/project-gigas-conditioning/blob/main/data/outplanting/Sequim/size_Sequim.xlsx).  
+
+At each time point, we photographed oysters and then analyzed size in ImageJ. Maddy, Noah, and Eliza were a huge help in analyzing the images!  
+
+For this dataset, I am analyzing size over time so that I can use all observations. I did not collapse growth to an average rate for each tag, because that will severely limit our sample size.  
+
+Oyster volume was analyzed using the Goose Point size training data set. It was then fit with a polynomial model.     
+```
+training_data<-read_csv(file="https://raw.githubusercontent.com/RobertsLab/project-gigas-conditioning/refs/heads/main/data/outplanting/GoosePoint/growth_GoosePoint.csv")%>%
+  mutate(date=as.factor(date))%>%
+  filter(date %in% c("20240909", "20251009", "20260522"))
+
+training_data$volume <- (4/3) * pi * (training_data$length.mm/2) * (training_data$width.mm/2) * (training_data$depth.mm/2)
+
+poly_model <- lm(volume ~ poly(length.mm, 2) + poly(width.mm, 2) + length.mm:width.mm, data = training_data)
+
+summary(poly_model)
+```
+
+I analyzed size over time with treatment as the main effect. Time is shown as date.   
+
+Here are the growth data summarized by treatment.  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/treatment_sizes.png?raw=true) 
+
+Here is growth for each individual bag.  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/bag_sizes.png?raw=true)
+
+I then analyzed growth using a linear mixed model with date and treatment as main effects and bag as a random effect.  
+
+```
+model<-lmer(sqrt(Predicted_Volume_Poly) ~ treatment*date + (1|bag:treatment), data=data)
+```
+
+```
+Type II Analysis of Variance Table with Satterthwaite's method
+                Sum Sq Mean Sq NumDF   DenDF  F value Pr(>F)    
+treatment         1786    1786     1    5.03   0.4967 0.5122    
+date           2915773  971924     3 1070.10 270.2871 <2e-16 ***
+treatment:date   16216    5405     3 1070.13   1.5032 0.2121   
+```
+
+There is only an effect of date, but no treatment effect.  
+
+I saw that the size was smaller on the May 2026 time point than October 2025, which is counter to our expectations. I went back and reanalyzed images from these time points and got the same answer as the original analysis - so the sizes are correct. It is possible that the larger oysters died between these timepoints, resulting in a smaller size at this time point. Due to this issue I am going to be cautious about using these data.  
+
+This is the final set of growth data from this project.  
+
+Note that bag 093 is also an outlier as it was far larger than the other bags and is not included in the analysis.  
