@@ -1,7 +1,7 @@
 ---
 title: "November 2026 Goals and Daily Entries"
 author: "Ariana Huffmyer"
-date: "2026-11-09"
+date: "2026-11-29"
 categories: [goals, daily-entries]
 description: "November 2026 goals and daily entries"
 image: ""
@@ -15,7 +15,7 @@ Here are my goals and daily entries for November 2026.
 
 ### Writing and manuscripts 
               
-1. Revise and resubmit PolyIC manuscript
+1. ~~Revise and resubmit PolyIC manuscript~~
 2. Write intro and discussion of Hawaii 2023 paper
 3. Write draft of Moorea 2023 paper (abstract, methods)
 4. Write draft of Westcott oyster priming manuscript
@@ -24,7 +24,7 @@ Here are my goals and daily entries for November 2026.
 
 ### Grants
 
-1. NSF IOS application with H. Putnam 
+1. ~~NSF IOS application with H. Putnam~~ 
 
 ### Analysis
 
@@ -35,10 +35,11 @@ Here are my goals and daily entries for November 2026.
 
 1. Oyster image analysis for all 2026 summer outplants
 2. Oyster CAP project resazurin protocol
+3. Oyster CAP project data management
 
 ### Conferences 
 
-1. Prepare MCR AIM talk 
+1. ~~Prepare MCR AIM talk~~ 
 2. Plan SICB Symposium for 2028
 
 ### Future publications to work on
@@ -46,6 +47,15 @@ Here are my goals and daily entries for November 2026.
 1. E5 metabolomics/lipidomics manuscript  
 
 ## **Daily Log**   
+
+### November 11-29
+
+- NSF IOS proposal
+- Oyster CAP data management
+- Resubmit PolyIC manuscript
+- Oyster field data management
+- SICB symposium planning
+- MCR AIM talk
 
 ### November 10
 

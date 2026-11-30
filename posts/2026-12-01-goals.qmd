@@ -1,0 +1,41 @@
+---
+title: "December 2026 Goals and Daily Entries"
+author: "Ariana Huffmyer"
+date: "2026-11-29"
+categories: [goals, daily-entries]
+description: "December 2026 goals and daily entries"
+image: ""
+---
+
+# Overview
+
+Here are my goals and daily entries for December 2026.     
+
+## Goals
+
+### Writing and manuscripts 
+              
+1. Write intro and discussion of Hawaii 2023 paper
+2. Write draft of Moorea 2023 paper (abstract, methods)
+3. Write draft of Westcott oyster priming manuscript
+4. Write draft of Manchester oyster manuscript
+5. Add hardening data to oyster review manuscript 
+
+### Analysis
+
+1. Moorea 2023 RNAseq 
+2. Moorea 2023 metabolomics 
+3. E5 metabolomics/lipidomics
+
+### Field and lab work 
+
+1. Oyster image analysis for all 2026 summer outplants
+2. Oyster CAP project resazurin protocol
+3. Oyster CAP project data management
+
+### Conferences 
+
+1. Plan SICB Symposium for 2028
+
+## **Daily Log**   
+

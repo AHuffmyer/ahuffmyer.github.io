@@ -1,0 +1,62 @@
+---
+title: "Outplant check on repeat priming oysters at Westcott"
+author: "Ariana Huffmyer"
+date: "2026-11-29"
+categories: [hardening, oyster, cgigas, wsg-usda]
+description: "Checking on oysters from repeat priming experiment at Westcott Shellfish"
+image: ""
+---
+
+<img alt="AI Use Level 0" src="https://img.shields.io/badge/AI%20Use-L0%20None-lightgrey">  
+*I did not use AI to conduct the work detailed here and did not use AI to write this notebook post.*
+
+# Overview
+
+Emily Carrington and her team went to Westcott Shellfish to check on our outplant oysters from our repeat priming experiment at Westcott Bay Shellfish. 
+
+In this project, we exposed seed (<5 mm) to thermal priming (+10°C for 6 weeks) at both UW and Point Whitney Shellfish Hatchery and outplanted them at Westcott in July 2026. This check included size images and subsetting for oysters large enough to be moved to outplant bags rather than mesh inner bags.  
+
+## Outplants 
+
+Oyster racks (n=3 racks with 4 bags each) were put on the beach at the upper tidal limit (+1.0m). We may want to move them down to prevent freezing over the winter. Here are images from the original outplant for reference (no photos from the check up because tides were at night).  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20260717/pic3.jpeg?raw=true)
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20260717/pic1.jpeg?raw=true)
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20260717/pic4.jpeg?raw=true)
+
+## Subsetting and size images 
+
+Here are the field notes from Emily and team:  
+
+- Emily (with Uma Pant and Joshua Whiteside) returned to transfer seed from small orange mesh bag to vexar culture bags. They were really teeny and numerous, so had to collect the bags and bring them to FHL for a night to thin them down.    
+- Downloaded roboOyster data.   
+- Downloaded Hobo data, gathered all the orange bags.  Keep in seawater table in Lab 6 at FHL overnight.    
+- Spent afternoon processing each bag.  The writing on the labels came off easily. Sorted out the largest 150 individuals that were also >15mm so they would not slip through vexar bag at WSB.  Took photo with scale for each Tag. Tag 344 is the outlier. I had only N=30 in that size class (bunched up in the bag?), so we put counted out 120 smaller ones and put them back in the orange mesh bag- there are two photos for this bag.    
+- We need to return to WSB to move these out of the orange mesh bag once they grow a bit more. At night, returned all oysters to vexar bags at WSB.  I found one orange bag 370 that was left behind and did not make the trip to FHL. I sorted it in the same way at WSB.  
+- Hopefully Tag 344 oysters will grow  and we can outplant from orange mesh bag at the same time.   
+
+Here are example images of some of the tags.  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261129/WBS_Oct292026_tag352.JPEG?raw=true)  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261129/WBS_Oct292026_tag367.JPEG?raw=true)  
+
+Here is the outlier bag 344 with images of the small and large size fractions.  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261129/WBS_Oct292026_tag344a.JPEG?raw=true)  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261129/WBS_Oct292026_tag344b.JPEG?raw=true)  
+
+## Data locations 
+
+All data for the outplant is in our [GitHub repository here](https://github.com/RobertsLab/project-gigas-conditioning/tree/main/data/westcott-repeat-priming/size/20260717).  
+
+- Metadata for outplanting has been updated and [is here](https://github.com/RobertsLab/project-gigas-conditioning/blob/main/data/westcott-repeat-priming/outplant_metadata.csv)
+- Logger files including new downloads [are here](https://github.com/RobertsLab/project-gigas-conditioning/tree/main/data/westcott-repeat-priming/loggers)
+- Size images including new images [are here](https://github.com/RobertsLab/project-gigas-conditioning/tree/main/data/westcott-repeat-priming/size)
+
+## Next steps 
+
+We will continue to monitor bag 344 and move bags to a lower tidal height if possible. We will process images for analysis of size. Now that we have a full set of oyster counts and size images this time point will be our starting point for survival and growth analysis over the next year or so.  
