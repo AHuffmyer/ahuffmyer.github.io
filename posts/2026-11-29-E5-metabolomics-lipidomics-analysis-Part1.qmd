@@ -1,0 +1,132 @@
+---
+title: "E5 Coral Project Metabolomics and lipidomics analysis Part 1"
+author: "Ariana Huffmyer"
+date: "2026-11-29"
+categories: [lipidomics, lipids, metabolism, multivariate, metabolomics, acropora, pocillopora, porites]
+description: "Initial analysis of metabolomics and lipidomics for E5 Coral project"
+image: ""
+---
+
+<img alt="AI Use Level 2" src="https://img.shields.io/badge/AI%20Use-L0%20None-lightgrey">    
+*AI was used to generate and troubleshoot initial code that I then revised and validated for analysis.*  
+
+# Overview
+
+In our E5 Coral project, we published a paper that described variation in physiological strategies in three key coral species in Moorea, French Polynesia. You can read [that paper here](https://onlinelibrary.wiley.com/doi/10.1002/ece3.74044). We found that each species exhibited different host-symbiont physiological strategies across seasonal time points:  
+
+- *Acropora* exhibited a boom-and-bust strategy with responsive and variable host and symbiont physiology with seasonal shifts in biomass and energy metabolism. This taxa has higher stress sensitivity. 
+- *Porites* showed a much more stable strategy with stable and tightly regulated host and symbiont physiology and buffered energy reserves. This taxa has higher stress tolerance. 
+- *Pocillopora* had an intermediate strategy and was somewhere in the middle.  
+
+We then wanted to know what the metabolic responses were that underly these strategies. We therefore performed [metabolomic](https://ahuffmyer.github.io/ASH_Putnam_Lab_Notebook/E5-metabolomics-preliminary-analysis/) and [lipidomic](https://ahuffmyer.github.io/ASH_Putnam_Lab_Notebook/E5-molecular-timeseries-lipidomics-prelim-analysis/) analyses at the UW Northwest Metabolomics Core. These links take you to my previous preliminary analysis of each dataset. 
+
+In this post, I give a summary of a new analysis of the data that examined correlations and combined metabolome-lipidome responses.  
+
+The script for this analysis [is on GitHub here](https://github.com/urol-e5/timeseries_molecular/blob/main/M-multi-species/scripts/54_metab_lipid_integrate.Rmd). 
+
+# Approach 
+
+**Species:** *Acropora pulchra*, *Pocillopora meandrina*, *Porites lobata* — representing a spectrum from boom-and-bust symbiont dynamics (Acropora) to slow-growth stress tolerance (Porites).
+
+**Sampling timepoints:** January (TP1), March (TP2), September (TP3), November (TP4) — capturing austral summer, early autumn, late winter, and spring conditions in Moorea.*Porites* had samples from all time points and *Acropora* and *Pocillopora* only had samples from Jan, Sept, Nov due to small sample size at the March time point.  
+
+**Research questions:**
+
+1. Do lipidome and metabolome composition differ significantly across species and over time?
+2. Which lipid species and metabolites co-vary, and do these patterns differ by species?
+3. Does lipid–metabolite coupling change with a temporal lag, suggesting sequential physiological responses?
+
+# Data
+
+**Lipidomics** — 371 lipid species quantified by LC-MS. Normalized to nmol per gram tissue per µg protein (`nmol.g_plasma.ug_protein`). Major classes include triacylglycerols (TG), phosphatidylcholines (PC), phosphatidylethanolamines (PE), free fatty acids (FFA), and sphingomyelins (SM), and others.
+
+**Metabolomics** — 141 metabolite compounds quantified by targeted LC-MS. Reported as relative quantification per µg tissue (`rel.quant.ug`). Categories include amino acids, organic acids, sugars, nucleotides, and lipid-related intermediates.
+
+**Sample sizes per group (species × timepoint):** Approximately 10 colonies per species per timepoint. Both datasets were filtered to retain only high-quality features present across the majority of samples. 
+
+**Filtering and normalization:**
+
+- Lipids and metabolites with missing values were removed prior to analysis
+- Features present in >70% of samples were retained  
+- Values were log-transformed (log₁ₚ₊₁) for multivariate analyses
+
+# General analytical approach 
+
+Analysis was conducted in two stages: single-omic exploration of each dataset independently, followed by pairwise integration across the two -omic layers.
+
+**Single-omic layer analysis**
+
+- *Differential features:* Identified lipids and metabolites that differ significantly across species or timepoints using PLS-DA
+- *Multivariate trajectories:* PCA to visualize overall compositional structure; PLS-DA to maximize separation between groups; VIP scores to rank features driving group differences
+- *Permutational MANOVA (PERMANOVA / adonis2):* Tested whether species and timepoint explain significant variance in Bray-Curtis dissimilarity matrices, run on the full dataset and within each species
+
+**Pairwise -omic integration**
+
+- *Spearman correlations:* All pairwise lipid–metabolite correlations computed per species; significant pairs retained at FDR < 0.05 (Benjamini-Hochberg). Visualized as heatmaps of lipid class × metabolite category correlation density
+- *DIABLO (block.splsda, mixOmics):* Supervised multi-block integration to identify co-varying lipid and metabolite signatures that discriminate species and/or timepoints
+- *Lag-correlation analysis:* Cross-correlation across timepoint pairs to test whether changes in one -omic layer precede or follow the other by one or more sampling intervals
+
+# Key Findings
+
+**1. Species drives lipidome and metabolome composition more than time**
+
+Combined PERMANOVA across both datasets showed that species identity is the dominant source of compositional variance. Within-species PERMANOVA revealed a significant timepoint effect only in *Pocillopora* (R² = 0.167, p = 0.026); *Acropora* (R² = 0.081, p = 0.292) and *Porites* (R² = 0.105, p = 0.207) showed no significant temporal shift in multivariate space.
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/metab_pca.png?raw=true)  
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/lipid_pca.png?raw=true)  
+
+**2. TG and FFA proportions differ by species and shift seasonally**
+
+Triglycerides (TG) dominated the lipid pool in all three species. *Porites* maintained the highest TG proportions, followed by *Pocillopora*. *Acropora* showed the lowest TG proportions and highest free fatty acid (FFA) fractions, reflecting substantially greater lipid mobilization relative to the other two species.
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/ffa_tg.png?raw=true)  
+
+The TG:FFA ratio confirmed species-level differences in metabolic balance. *Porites* maintained the highest ratios throughout (TP1: 7.31 ± 1.04; TP2: 7.96 ± 1.23; TP3: 4.27 ± 1.10; TP4: 6.74 ± 1.87), indicating sustained net lipid storage. *Pocillopora* showed consistently high ratios (TP1: 5.18 ± 0.66; TP3: 3.22 ± 0.43; TP4: 3.12 ± 0.37). *Acropora* had the lowest ratios (TP1: 2.55 ± 0.48; TP3: 1.28 ± 0.20; TP4: 1.36 ± 0.11), approaching 1:1 parity between storage and mobilization fluxes, particularly at later timepoints.  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/types-ratio.png?raw=true)  
+
+**3. Acropora shows the most integrated lipid–metabolite coupling**
+
+Spearman correlation analysis across 52,311 lipid–metabolite pairs per species (FDR < 0.05, BH correction) revealed  differences in metabolic integration. *Acropora* showed the highest coupling with 4,261 significant pairs (8.2% of all tested), *Porites* yielded 1 significant pair (<0.01%), and *Pocillopora* showed 294 significant pairs (0.56%). The strength of lipid–metabolite correlation in *Acropora* suggests tighter metabolic coordination between energy stores and central metabolism, consistent with its more dynamic lipid remodeling.
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/num_correlations.png?raw=true)  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/class_correlation.png?raw=true)  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/acr-network.png?raw=true)  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/poc-network.png?raw=true)  
+
+There were no significant correlations in *Porites*.  
+
+**4. DIABLO identifies cross-omic signatures discriminating species**
+
+Block sparse PLS-DA (DIABLO) selected a small set of lipid and metabolite features that jointly discriminate the three species. VIP scores highlight specific TG and PC species alongside glucose and amino acid metabolites as top discriminating features.  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/combined_pca.png?raw=true)  
+
+Lipid drivers:  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/drivers-lipids.png?raw=true)  
+
+Metabolite drivers:  
+
+![](https://github.com/AHuffmyer/ahuffmyer.github.io/blob/main/images/notebook/20261130/drivers-metab.png?raw=true)  
+
+## Biological Interpretation
+
+**Species strategy shapes -omic composition more than season**
+
+The dominance of species over timepoint in explaining compositional variance reflects fundamental differences in symbiont dynamics and metabolic strategy among these corals. *Acropora* hosts symbionts with boom-and-bust seasonal dynamics, leading to large swings in photosynthate supply and high metabolic turnover. *Porites* maintains a more stable, conservative symbiosis with slow growth and high stress tolerance. *Pocillopora* is intermediate, showing the only significant seasonal shift in multivariate space.
+
+**Lipid storage vs. mobilization strategies**
+
+High TG and low FFA in *Porites* and *Pocillopora* suggest these species prioritize building and maintaining lipid reserves. High FFA and low TG in *Acropora* suggests active lipid cycling — TG hydrolysis (lipolysis) releases FFAs for immediate β-oxidation or membrane remodeling, consistent with the high metabolic rates and rapid symbiont responses of this species.
+
+The seasonal decline in TG:FFA ratio toward September across all species is consistent with the austral winter period in Moorea: lower sea surface temperatures and shorter days reduce symbiont photosynthesis, cutting photosynthate supply to the host. Corals shift from net lipid storage to net lipid mobilization to meet energy demands, reflected in declining TG and rising FFA pools.
+
+**Lipid–metabolite coupling reflects metabolic integration**
+
+The dense lipid–metabolite correlations in *Acropora* — particularly between TG/FFA classes and amino acids or organic acids — suggest tight integration between lipid metabolism and broader carbon and nitrogen cycling in this species. This metabolic coupling is absent in *Porites*, pointing to more compartmentalized or stable metabolic regulation. The presence of moderate coupling in *Pocillopora* aligns with its intermediate physiological strategy.
+
+
