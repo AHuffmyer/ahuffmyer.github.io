@@ -41,13 +41,19 @@ In 2025 we conducted resazurin trials on oysters from 50 families at VIMS - 25 w
   - Horn Point (site 4): lowest salinity, no disease pressure.
 - **Design:** Horn Point received only low-salinity families, so breeding line and site are not fully crossed. Families per site × line group range from 18 to 25.
 
+Here are the salinity values for these sites:  
+
+Horn Point - Choptank River - 12.3-16.5ppt  
+Lewisetta - Coan River - 10.5-16.6ppt  
+VIMS - York River - 20-25ppt  
+
 # tl;dr 
  
 Does resazurin predict field performance?  
 
 **Not yet.**  
 
-Significant signals of resazurin-field performance correlations were limited to one breeding line at one site in this dataset. We found that auc_early, auc_late, and depression_abs resazurin metrics were significantly negatively correlated with meat yield (meat weight / total weight). This would suggest that a lower metabolism is associated with higher meat yield, which would be expected if individuals with lower metabolism have greater energy savings/storage that are put into tissue growth.  
+Significant signals of resazurin-field performance correlations were limited to one breeding line at one site in this dataset. There is one weak trend worth noting. In high-salinity families at Lewisetta, higher metabolic scope, early AUC, and greater metabolic depression were associated with lower meat yield and meat weight (rho ≈ −0.5). The correlation was not significant after multiple comparisons correction, however. 
 
 # Analysis and results 
 
